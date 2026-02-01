@@ -1,0 +1,45 @@
+﻿
+@{
+    ViewBag.Title = "AddNotification";
+    Layout = "~/Views/Client/Shared/Admin_Layout.cshtml";
+}
+<style>
+    #Add{
+        box-shadow:10px 10px 10px 10px gray;
+    }
+    #Ad {
+        background-image: url('../../content/Images/kh2.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+
+        var x = $("#presponse").text().trim();
+        if (x.length > 0) {
+            $("#presponse").fadeIn(150).delay(3500).fadeOut(1500);
+        }
+    });
+</script>
+<div class="row" id="Ad" />
+    <div class="col-sm-3"></div>
+    <div class="col-sm-6">
+        <div class="row">
+                <div class="col-sm-1"></div>
+                <div class="col-sm-10"  id="Add"style="margin-top:150px;margin-bottom:150px; min-height:350px; border-radius:20px; border:2px solid black;">
+                    <form action="/Admin/AddNotification" method="post" enctype="multipart/form-data">
+
+                        <p style="font-size:40px; text-align:center; padding-top:30px;padding-bottom:30px; color:blue;">Add Notification</p>
+                        <p id="presponse" class="bg-warning text-danger text-center h4" style="min-height:40px;width:100%;padding:10px;display:none;">@ViewBag.Result</p>
+                        <textarea id="msg" name="Message" placeholder="Type your Notification new........" rows="4" class="form-control" style="resize:none;"></textarea>
+                        <input type="submit" id="Btn" name="Btn" placeholer="Save" class=" btn btn-success btn-block" style="margin-top:20px;margin-bottom:20px;" />
+                    </form>
+                </div>
+                <div class="col-sm-1"></div>
+            
+        </div>
+    </div>
+    <div class="col-sm-3"></div>
+</div>
+

@@ -1,0 +1,260 @@
+﻿
+@{
+
+    ViewBag.Title = "Decorator_Login";
+    Layout = "~/Views/Home/Shared/HomeLayout.cshtml";
+}
+<script src="~/content/js/jquery-3.6.0.min.js"></script>
+<script src="~/content/js/bootstrap.min.js"></script>
+<style>
+    #main {
+        background-size: cover;
+        background-image: url('../../content/Images/Login.jpg');
+        opacity: 5.0;
+    }
+
+    .err {
+        color: red;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        var x = $("#presponse").text().trim();
+        if (x.length > 0) {
+            $("#presponse").fadeIn(150).delay(3500).fadeOut(1500);
+        }
+        $("#BtnSubmit").click(function () {
+            var usertype, email, password, status = true;
+            usertype = $("#utype").val().trim();
+            email = $("#Email").val().trim();
+            password = $("#Pass").val().trim();
+            $(".err").remove();
+            //validation name.
+            if (usertype.length == 0) {
+                status = false;
+                $("#utype").after("<span class='err'> Please select type  .</span>")
+            }
+
+            //validation email.
+            if (email.length == 0) {
+                status = false;
+                $("#Email").after("<span class='err'>Please enter your valid email.</span>")
+            }
+            //validation password.
+            if (password.length == 0) {
+                status = false;
+                $("#Pass").after("<span class='err'>Please enter your password.</span>")
+            }
+            return status;
+        });
+    });
+</script>
+<div id="main" class="row" style="min-height: 600px; padding: 25px;" />
+
+<div class="col-sm-1">
+</div>
+<div class="col-sm-4  bg-info text-center " style="padding:20px;border-radius:7px;min-height:400px; font-size:16px; border-radius:35px;color:white;">
+    <h1>Login</h1>
+
+    <img src="~/content/Images/LLK-removebg-preview.png" style="min-height:100px;max-height:100px;" />
+
+    <p id="presponse" class="bg-warning text-danger  text-center h4" style=" min-height:40px;width:100% ; padding:10px;display:none;">@ViewBag.Res</p>
+    <form action="/Home/Decorator_Login" method="post" enctype="multipart/form-data">
+
+        <div class="row" style="margin-top:20px; font-size:16px;">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-10">
+                <select class="form-control" id="utype" name="UserType">
+                    <option value="">Select UserId</option>
+                    <option value="CLIENT">Client</option>
+                    <option value="DECORATER">Decorator</option>
+                </select>
+            </div>
+            <div class="col-sm-1"></div>
+        </div>
+        <div class="row" style="margin-top:20px; font-size:16px;">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-10">
+                <input type="email" id="Email" name="Userid" placeholder="Userid" class="form-control" />
+            </div>
+            <div class="col-sm-1"></div>
+        </div>
+        <div class="row" style="margin-top:20px; font-size:16px;">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-10">
+                <input type="password" id="Pass" name="Pass" placeholder="Password" class="form-control" />
+            </div>
+            <div class="col-sm-1"></div>
+        </div>
+        <div class="row" style="margin-top:20px; font-size:16px;">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-10">
+                <input type="submit" id="BtnSubmit" name="BtnSubmit" class="btn btn-block btn-success" />
+            </div>
+            <div class="col-sm-1"></div>
+        </div>
+        <div class="row" style="margin-top:20px; font-size:16px;">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-10">
+                <!---- <input type="submit" id="BtnSubmit" class="btn btn-block btn-danger" value="Forget Password" />-->
+                <button type="button" class="btn btn-dark form-control" data-toggle="modal" data-target="#forgetpassmodal">
+                    Foget Password
+                </button>
+            </div>
+            <div class="col-sm-1"></div>
+        </div>
+    </form>
+</div>
+<div class="col-sm-7"></div>
+<!--Forget Password Modal-->
+<!-- Modal -->
+<div class="modal fade" id="forgetpassmodal" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Forget password</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <label>Email Id</label>
+                <input type="email" class="form-control" placeholder="Enter Registered Emailid" name="ForgotId" id="ForgotId" />
+                <label>User Type</label>
+                <select class="form-control" name="futype" id="futype">
+                    <option value="">Select User Type</option>
+                    <option value="Client">Client</option>
+                    <option value="Decorator">Decorator</option>
+                </select>
+                <!--Verify-->
+                <button class="btn btn-block btn btn-success" id="btnsend" style="margin-top:20px;">Send OTP</button>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Verify modal-->
+<!-- Modal -->
+<div class="modal fade" id="verifymodal" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Verify OTP</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <label>Enter OTP</label>
+                <input type="text" class="form-control" id="otp" name="otp" placeholder="Enter OTP" />
+                <button class="btn btn-block btn-success form-control"  id="btnverify" style="margin-top:20px;"> Verify OTP</button>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="#newpasmodal" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--NewPassword modal-->
+<!-- Modal -->
+<div class="modal fade" id="newpassmodal" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Create New Password</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <label>Enter New Password</label>
+                <input type="password" class="form-control" id="npass" name="pass" placeholder="Enter New Password" />
+
+                <label>Confirm New Passoword</label>
+                <input type="password" class="form-control" id="cpass" name="Confpass" placeholder="Enter Confirm Password" />
+                <button class="btn btn-block btn-success form-control" id="btnchangepass" style="margin-top:20px;"> Change Password</button>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        //to send OTP for forgot password
+        $("#btnsend").click(function () {
+            var uid = $("#ForgotId").val().trim();
+            var utype = $("#futype").val().trim();
+            var obj = { userid: uid, usertype: utype };
+            $.ajax({
+                type: "POST",
+                url: "/Home/sendOTP",
+                data: obj,
+                dataType: "json",
+                success: function (message) {
+                    if (message == "SUCCESS") {
+                        $("#forgetpassmodal").modal("hide");
+                        $("#verifymodal").modal("show");
+                    }
+                    else {
+                        alert("Invalied emailid or usertype .Please enter valid detalis.");
+                    }
+
+                }
+            });
+        })
+        //to verify OTP for forgot password
+        $("#btnverify").click(function () {
+            var uid = $("#ForgotId").val().trim();
+            var code = $("#otp").val().trim();
+            var obj = { userid: uid, otp: code };
+            $.ajax({
+                type: "POST",
+                url: "/Home/verifyOTP",
+                data: obj,
+                dataType: "json",
+                success: function (message) {
+                    if (message == "SUCCESS") {
+                        $("#verifymodal").modal("hide");
+                        $("#newpassmodal").modal("show");
+                    }
+                    else {
+                        alert("Invalied OTP or usertype .Please enter valid detalis.");
+                    }
+
+                }
+            });
+
+        })
+        //to newpassword OTP for forgot password
+        $("#btnchangepass").click(function () {
+            var uid = $("#ForgotId").val().trim();
+            var npass = $("#npass").val().trim();
+            var cpass = $("#cpass").val().trim();
+            if (npass == cpass) {
+                var obj = { userid: uid, newpass: npass, confpass: cpass };
+                $.ajax({
+                    type: "POST",
+                    url: "/Home/changepass",
+                    data: obj,
+                    dataType: "json",
+                    success: function (message) {
+                        if (message == "SUCCESS") {
+                            alert("Your password updated successfully.");
+                            $("#newpassmodal").modal("hide");
+                        }
+                        else {
+                            alert("Sorry! due to some technical erros we are unable to create new password.");
+                        }
+                    }
+                });
+            }
+            else {
+                alert("New Password and confirm password must be same.");
+            }
+        });
+    });
+</script>

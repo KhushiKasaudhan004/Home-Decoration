@@ -1,0 +1,72 @@
+﻿
+@{
+    ViewBag.Title = "ComposeOnEmail";
+    Layout = "~/Views/Client/Shared/Admin_Layout.cshtml";
+}
+<style>
+    .form-control{
+        margin:30px 0px;
+    }
+    #Compose {
+        background-image: url('../../content/Images/kh3.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    #formbox{
+        box-shadow:10px 10px 10px 10px gray;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $("#btn").click(function () {
+            var name, email, message, status = true;
+            $(".err").remove();
+            name = $("#SendTo").val().trim();
+            email = $("#Subemail").val().trim();
+            message = $("#msg").val().trim();
+            //validation name
+            if (name.length == 0) {
+                status = false;
+                $("#SendTo").after("<span class='err'> Please enter name .</span>");
+            }
+            else if (name.length < 2) {
+                status = false;
+                $("#SendTo").after("<span class='err'>Please enter your valid name.</span>");
+            }
+            else if (name.indexOf(' ') < 2) {
+                status = false;
+                $("#SendTo").after("<span class='err'>Please enter your full name.<span>");
+            }
+             //validation email
+            if (email.length == 0) {
+                status = false;
+                $("#Subemail").after("<span class='err'>Please enter your email.</span>");
+            }
+            //validation meassage
+            if (message.length == 0) {
+                status = false;
+                $("#msg").after("<span class='err'>Please enetr a meassage.</span>");
+            }
+            return status;
+        });
+    });
+</script>
+<div class="row" id="Compose" style="min-height:680px;">
+    <div class="col-sm-2"></div>
+    <div class="col-sm-8">
+        <div class="row">
+            <div class="col-sm-12" id="formbox" style="border:1px solid black;margin-top:50px;margin-bottom:50px;padding-bottom:20px;border-radius:20px;border:2px solid black;">
+                <p style="text-align:center;color:blue;font-size:40px;margin-top:30px;margin-bottom:30px;">Compose On Email</p>
+                <p class="text-center h4">@ViewBag.Message</p>
+                <form action="/Admin/ComposeOnEmail" method="post" enctype="multipart/form-data">
+                    <input type="text"  name="SendTo" id="SendTo" placeholder="Send To" class="form-control"/>
+                    <input  type="text" name="Subject" id="Subject" placeholder="Subject of Email" class="form-control"/>
+                    <textarea id="msg" name="Message"  placeholder="Type your message here......." rows="7" class="form-control" style="resize:none;"></textarea>
+                    <input type="submit"  id="btn" name="btn" placeholder="Send Email"  style="background-color:green; width:20%;float:right;"/>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-2"></div>
+</div>
+

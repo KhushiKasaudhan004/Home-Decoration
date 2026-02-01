@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <script src="~/content/js/jquery-3.6.0.min.js"></script>
+    <script src="~/content/js/bootstrap.min.js"></script>
+    <link href="~/content/Style/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+    <link href="~/content/CSS/Home.css" rel="stylesheet" />
+    <style>
+        .nav-item {
+            margin-left: 45px;
+           padding-top:20px;
+        }
+    </style>
+    <script>
+        $(document).ready(function () {
+            var x = $("#presponse").text().trim();
+            if (x.length > 0)
+                $("#presponse").fadeIn(150).delay(3500).fadeOut(1500);
+        });
+    </script>
+</head>
+<body>
+                 @*-Header-*@
+    <div class="container-fluid">
+        <div class="row" id="header">
+            <div class="col-sm-2" id="header">
+                <a href="https://www.phone.com" style="text-decoration:none;">    <i class="bi bi-phone" style="color:white;">&nbsp;&nbsp;&nbsp;91-9234526768</i></a>
+            </div>
+            <div class="col-sm-4" id="header">
+                <a href="https://www.envelope-paper.com" style="text-decoration:none;">  <i class="bi bi-envelope-paper" style="color:white;">&nbsp;&nbsp;&nbsp;Vivangupta9381@gmail.com</i></a>
+            </div>
+            <div class="col-sm-4" id="header">
+            </div>
+            <div class="col-sm-2" id="header">
+                <a href="https://www.facebook.com" style="text-decoration:none;"> <i class="bi bi-facebook" style="color:white;"></i> </a>&nbsp;&nbsp;&nbsp;
+                <a href="https://www.instagram.com" style="text-decoration:none;"><i class="bi bi-instagram" style="color:white;"></i> </a>&nbsp;&nbsp;&nbsp;
+                <a href="https://www.whatsapp.com" style="text-decoration:none;"><i class="bi bi-whatsapp" style="color:white;"></i></a>&nbsp;&nbsp;&nbsp;
+                <a href="https://www.twitter.com" style="text-decoration:none;"><i class="bi bi-twitter" style="color:white;"></i></a>&nbsp;&nbsp;&nbsp;
+            </div>
+        </div>
+        @*-Menu-*@
+        <div class="row" id="menu">
+            <div class="col-sm-12" id="menu">
+                <nav class="navbar navbar-expand-lg navbar-dark blockquote ">
+                    <a class="navbar-brand" href="#"></a>
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                        <ul class="navbar-nav">
+                            <li class="nav-item active">
+
+                                <img src="~/content/Images/LLK-removebg-preview.png" style="min-height:65px;width:65px; padding-top:10px;" />
+                            </li>
+                            <li class="nav-item active">
+                                <a class="nav-link" href="/Home">Home <span class="sr-only">(current)</span></a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Home/About" style="color:white;">About Us</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="color:white;">
+                                    Sign Up
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                    <a class="dropdown-item" href="/Home/Client_Registration">Client Registration</a>
+                                    <a class="dropdown-item" href="/Home/Decoration_Registration">Decorator Registration</a>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Home/NewDesigns" style="color:white;">New Designs</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="color:white;">
+                                    Design Category
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                    <a class="dropdown-item" href="/Home/Design_Category">AllRooms Design</a>
+                                    <a class="dropdown-item" href="/Home/Bedroom_Design">BedRoom Design</a>
+                                    <a class="dropdown-item" href="/Home/Hall_Design">Hall Design</a>
+
+                                    <a class="dropdown-item" href="/Home/Garden_Design">Garden Design</a>
+                                    <a class="dropdown-item" href="/Home/KidsRoom_Design">KidsRoom Design</a>
+                                    <a class="dropdown-item" href="/Home/House_Architecture">House Architecture</a>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Home/Developers_page" style="color:white;">Developers</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Home/Contacts" style="color:white;">Contacts</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Home/Decorator_Login" style="color:white;">Login</a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <!-- Button trigger modal -->
+        <button type="button" class="btn btn-primary " id="btnenq" style=" position:fixed;top:300px;left:0px; background-color:blue;z-index:999" data-toggle="modal" data-target="#myModal">
+            Enquiry
+        </button>
+
+        <!-- Modal -->
+        <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Enquiery</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <p id="pres" class="text-center h3 bg"></p>
+                    <div class="modal-body">
+                        <lable>Name</lable>
+                        <input type="text" placeholder="Enter your name" id="enqname" name="enqname" class="form-control" />
+                        <lable>Email</lable>
+                        <input type="email" placeholder="Enter your email" id="enqmail" name="enqmail" class="form-control" />
+                        <lable>Mobile No</lable>
+                        <input type="number" placeholder="Enter your Mobile No" id="enqmob" name="enqmob" class="form-control" />
+                        <lable>Message</lable>
+                        <textarea placeholder="Message" id="enqmsg" name="enqmsg" class="form-control" rows="5" style="resize:none"></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" id="btnsendenq" data-dismiss="modal">Send Enquiry</button>
+                        <button type="button" class="btn btn-danger" id="btnclose">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div>
+            @RenderBody()
+        </div>
+        <!--Start of Tawk.to Script-->
+        <script type="text/javascript">
+            var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+            (function () {
+                var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+                s1.async = true;
+                s1.src = 'https://embed.tawk.to/631e21cb54f06e12d89405ad/1gcmr81om';
+                s1.charset = 'UTF-8';
+                s1.setAttribute('crossorigin', '*');
+                s0.parentNode.insertBefore(s1, s0);
+            })();
+        </script>
+        <!--End of Tawk.to Script-->
+        @*--Footer--*@
+        <div class="row footer1">
+            <br />
+            <br />
+            <div class="col-sm-4  " id="footer1" style="text-align:justify;text-align:center;">
+                <br />
+                <br />
+
+                <p style="color:white; font-size:30px;" class=my-3>Home Decoration</p>
+                <p style="color: white; text-align: justify;text-align:center;">Better Management</p>
+                <p style="color: white; text-align: justify;text-align:center">Customer Satisfaction</p>
+                <p style="color: white; text-align: justify;text-align:center;">Easy Management of Seller </p>
+                <p style="color: white; text-align: justify;text-align:center;">Easy Up gradation of profile</p>
+                <p style="color: white; text-align: justify;text-align:center;">Client can see al decorators,caterers.</p>
+            </div>
+            <div class="col-sm-4" id="footer2" style="text-align:center;">
+                <br />
+                <br />
+                <p style="color:white; font-size:30px;text-align:center;" class=my-3>Usefull Links</p>
+                <a href="#" style="text-decoration: none; color: white; text-align: justify"><p>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Home</p></a>
+                <a href="#" style="text-decoration: none; color: white; text-align: justify"><p>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;About Us</p></a>
+                <a href="#" style="text-decoration: none;color:white; text-align: justify"><p>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;New Design</p></a>
+                <a href="#" style="text-decoration:none;color:white; text-align: justify"><p>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Design</p></a>
+                <a href="#" style="text-decoration: none;color:white; text-align: justify"><p>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Developer Page</p></a>
+            </div>
+            <div class="col-sm-4" id="footer3">
+                <br />
+                <br />
+                <p style=" color: white; font-size: 30px; text-align: center; " class=my-3> Contact</p>
+                <hr />
+                <a href="https://www.facebook.com" style="text-decoration:none;">
+                    <i class="bi bi-geo-alt" style=" color: white; ">&emsp;Sitapur Chitrakoot</i>
+                </a>
+                <br />
+                <br />
+                <a href="https://www.facebook.com" style="text-decoration:none;">
+                    <i class="bi bi-telephone" style=" color: white; ">&emsp;91-9115002950</i>
+                </a>
+                <br />
+                <br />&emsp;&emsp;&emsp;&emsp;&emsp;
+                <a href="https://www.envelope-paper.com" style="text-decoration:none;">
+                    <i class="bi bi-envelope-paper" style="color:white; ">
+                        &emsp;   Vivangupta9381@gmail.com
+                    </i>
+                </a>
+            </div>
+        </div>
+        @*---SmallFooter----*@
+        <div class="row " id="fb">
+            <div class="col-sm-1">
+            </div>
+            <div class="col-sm-6 my-2">
+                <h5 style="color:white;"><a href="https://www.mykss.in" target="-black">&copy;All Right Reseved 2022</a></h5>
+            </div>
+            <div class="col-sm-4 my-2 ">
+                <h5 style="color:white;"><a href="/Home/Developers_page" target="-black">Developed By-Khushi Kasaudhan</a></h5>
+            </div>
+            <div class="col-sm-1"></div>
+        </div>
+
+    </div>
+</body>
+</html>
+<script>
+    $(document).ready(function () {
+        $("#btnsendenq").click(function () {
+            var name = $("#enqname").val().trim();
+            var email = $("#enqmail").val().trim();
+            var mob = $("#enqmob").val().trim();
+            var message = $("#enqmsg").val().trim();
+            var obj = { Name: name, Email: email, MobNo: mob, Message: message };
+            $.ajax({
+               type: "POST",
+                url: "Home/saveenquiry",
+                data: obj,
+                dataType: "json",
+                success: function (message) {
+                    if (message == "SUCCESS") {
+                        $("#pres").fadeIn(200).text("Your enquery saved successfully.").fadeOut(6000, function () {
+                            $("#btnclose").trigger("click");
+                        });
+                    }
+                    else {
+                        $("#pres").fadeIn(200).text("Sorry ! we are unable to save your enquiry.").fadeOut(6000);
+                    }
+                    
+               }
+            });
+        });
+    });
+
+</script>

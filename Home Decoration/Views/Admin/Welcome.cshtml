@@ -1,0 +1,52 @@
+﻿
+@{
+    ViewBag.Title = "Welcome";
+    Layout = "~/Views/Client/Shared/Admin_Layout.cshtml";
+}
+<style>
+    .navbox {
+        background-color:blue;
+        margin: 40px;
+        min-height: 100px;
+        padding: 5%;
+        color: white;
+        text-decoration: none;
+        text-align: center;
+    }
+
+    .navbar:hover {
+        background-color:#882532;
+        color: white;
+        text-decoration: none;
+    }
+    #main {
+        background-image: url('../../content/Images/BK.png');
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+</style>
+<!--Main  body start-->
+ <div class="row" id="main" style="min-height:700px;padding-top:50px;padding-bottom:50px;">
+
+    <div class="col-sm-1"></div>
+    <div class="col-sm-10">
+        <div class="row text-white align-items-center" style="padding:0% 0% 0% 5%">
+            <a href="/Admin/MyClients" class="col-sm-3 navbox "><i class="bi bi-person-circle h1"></i><div class="h5">My Clients</div></a>
+            <a href="/Admin/PostDesigns" class="col-sm-3 navbox "> <i class="bi bi-file-post h1"></i><div class="h5">Post Designs</div></a>
+            <a href="/Admin/MyDesign" class="col-sm-3 navbox "> <i class="bi bi-file-earmark-ppt-fill h1"></i><div class="h5">My Design</div></a>
+
+        </div>
+        <div class="row text-white align-items-center" style="padding:0% 0% 0% 5%">
+            <a href="/Admin/DesignRequest" class="col-sm-3 navbox"><i class="bi bi-window-stack h1"></i><div class="h5">Design Request</div></a>
+            <a href="/Admin/Feedback" class="col-sm-3 navbox "> <i class="bi bi-back h1"></i><div class="h5">feedback</div></a>
+            <a href="/Admin/ChangePassword" class="col-sm-3 navbox ">
+                <i class="bi bi-pass h1"></i>
+                <div class="h5">Change Password</div>
+            </a>
+
+        </div>
+    </div>
+    <div class="col-sm-1"></div>
+</div>
+
+<!--Main body end-->

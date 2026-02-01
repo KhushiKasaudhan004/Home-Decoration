@@ -1,0 +1,47 @@
+﻿#header {
+    min-height: 15px;
+    background-color:#413f3f;
+    text-decoration: none;
+}
+
+#menu {
+    min-height: 50px;
+    background-color: #050634;
+}
+
+#slider {
+    min-height: 400px;
+    
+}
+
+.main1 {
+    min-height: 300px;
+}
+.main2 {
+    min-height: 300px;
+}
+#main3{
+    min-height:400px;
+}
+#footer1 {
+    min-height: 350px;
+    background-color:#050634;
+    text-align:center;
+}
+#footer2 {
+    min-height: 350px;
+    background-color: #050634;
+    text-align:center;
+
+}
+#footer3 {
+    min-height: 350px;
+    background-color: #050634;
+    text-align: center;
+    text-decoration: none;
+}
+#fb{
+    min-height:30px;
+    background-color:#0e0d0d;
+}
+

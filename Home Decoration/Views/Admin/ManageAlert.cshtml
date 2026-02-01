@@ -1,0 +1,45 @@
+﻿
+@{
+    ViewBag.Title = "ManageAlert";
+    Layout = "~/Views/Client/Shared/Admin_Layout.cshtml";
+}
+@using Home_Decoration.Models;
+@model IEnumerable<Notification>
+<div class="row">
+    <div class="col-sm-12">
+        <h1 class="text-center text-primary text-center" style="font-family:Algerian;padding-top:20px;">Manage News and Updates</h1>
+        <div class="row">
+            <div class="col-sm-12" style="overflow:scroll;padding-top:20px;">
+                <table class="table table-hover table-bordered">
+                    <thead>
+                        <tr ><td colspan="5" ><a href="/Admin/AddNotification" class="btn btn-block btn-primary">Add New Notification</a></td>
+                        </tr>
+                        <tr class="table-primary" align="center">
+                            <th scrope="col">ID</th>
+                            <th scrope="col">Message</th>
+                            <th scrope="col">Date</th>
+                            <th scrope="col">Update</th>
+                            <th scrope="col">Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            foreach (Notification e in Model)
+                            {
+                                <tr>
+                                    <td>@e.NotificationId</td>
+                                    <td>@e.Message</td>
+                                    <td>@e.Notification_dt</td>
+                                    <td>@Html.ActionLink("Update","UpdateNotification",new { @id=e.NotificationId},new { @class="btn btn-block btn-primary"})</td>
+                                    <td>@Html.ActionLink("Delete","DeleteNotification",new { @id=e.NotificationId},new{@class="btn btn-block btn-danger"})</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+        </div>
+
+

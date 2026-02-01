@@ -1,0 +1,45 @@
+﻿
+@{
+    ViewBag.Title = "EnquiryManagement";
+    Layout = "~/Views/Client/Shared/Admin_Layout.cshtml";
+}
+
+@using Home_Decoration.Models
+@model IEnumerable<EnquiryTable>
+    <div class="row">
+        <div class="col-sm-12">
+            <p  style="text-align:center;font-size:50px;color:blue;font-family:Algerian;padding-top:20px;">ENQUIRY MANAGEMENT</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12" style="overflow:scroll;padding-top:20px;">
+            <table class="table table-hover table-bordered">
+                <thead>
+                    <tr class="table-primary" align="center">
+                        <th scrope="col">Enquiry ID</th>
+                        <th scrope="col">Name</th>
+                        <th scrope="col">EmailID</th>
+                        <th scrope="col">Mobile No</th>
+                        <th scrope="col">Message</th>
+                        <th scrope="col">Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{ 
+                        foreach (EnquiryTable e in Model)
+                          {
+                                        <tr>
+                                            <td>@e.EnquiryId</td>
+                                            <td>@e.Name</td>
+                                            <td>@e.EmailId</td>
+                                            <td>@e.MobileNo</td>
+                                            <td>@e.Message</td>
+                                            <td>@e.Enq_dt</td>
+                                        </tr>
+                            }
+                        }
+                </tbody>
+            </table>
+        </div>
+    </div>
+

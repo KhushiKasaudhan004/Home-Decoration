@@ -1,0 +1,74 @@
+﻿
+@{
+    ViewBag.Title = "Feedback";
+    Layout = "~/Views/Client/Shared/ClientLayout.cshtml";
+}
+<style>
+    .form-control {
+        margin: 30px 0px;
+    }
+    #feedbox{
+        padding:3%;
+        background-color:aqua;
+        border-radius:20px;
+      
+    }
+    .err{
+        color:red;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+
+        $("#BtnSubmit").click(function () {
+            var feedback, msg, status = true;
+            feedback = $("#feedpic").val().trim();
+            msg = $("#feedmsg").val().trim();
+            $(".err").remove();
+            //validation feedback
+            if (feedback.length == 0) {
+                status = false;
+                $("#feedpic").after("<span class='err'>Please enter your  title</span>");
+            }
+            //validation msg
+            if (msg.length == 0) {
+                status = false;
+                $("#feedmsg").after("<span class='err'>Please enter your feedback .</span>");
+            }
+            return status;
+        });
+    });
+
+</script>
+<style>
+    #main {
+        background-image: url('../../content/Images/12.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        min-height: 500px;
+    }
+</style>
+<!-- Main Body -->
+<div class="row"  id="main" style="padding-top:50px;padding-bottom:50px;min-height:500px;">
+    <div class="col-sm-4"></div>
+    <div class="col-sm-4" id="feedback">
+        
+        <p id="presponse" class="bg-warning text-white text-center h4" style="min-height:40px;width:100%;display:none;">@ViewBag.Result</p>
+        <div class="row">
+            <div class="col-sm-12 bg-transparent " id="feedbox" style="border:2px solid black;">
+                <form method="post" action="/Client/Feedback" enctype="multipart/form-data">
+                    <h1 class="text-center" style="color:blue;">Feedback</h1>
+                    <h4 class="text-center text-black">Please Give Your Valuable Feedback</h4>
+                    <input type="text" name="feedbackTitle" class="form-control" id="feedpic" placeholder="Topic/Title of Feedback" />
+
+                    <textarea class="form-control" id="feedmsg" name="Description" placeholder="Type your feedback here............" rows="7" style="resize: none;"></textarea>
+                    <button type="submit" class="btn btn-success btn-block" id="BtnSubmit">Save Feedback</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4"></div>
+</div>
+
+
+<!-- Main Body -->

@@ -1,0 +1,480 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{392B092C-1AE2-41CD-B979-013A44613AF8}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Home_Decoration</RootNamespace>
+    <AssemblyName>Home Decoration</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44312</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Web.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.7\lib\net45\System.Web.Webpages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Deployment">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.7\lib\net45\System.Web.Webpages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.7\lib\net45\System.Web.Webpages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Helpers">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.7\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.7\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="content\CSS\Home.css" />
+    <Content Include="content\Images\12.jpg" />
+    <Content Include="content\Images\123.jpg" />
+    <Content Include="content\Images\1234.jfif" />
+    <Content Include="content\Images\12345.jpg" />
+    <Content Include="content\Images\18.jpg" />
+    <Content Include="content\Images\19.jpg" />
+    <Content Include="content\Images\2.jfif" />
+    <Content Include="content\Images\21.jpg" />
+    <Content Include="content\Images\23.jpg" />
+    <Content Include="content\Images\25.jpg" />
+    <Content Include="content\Images\27.jfif" />
+    <Content Include="content\Images\3.jpg" />
+    <Content Include="content\Images\A1.jpg" />
+    <Content Include="content\Images\A2.jpg" />
+    <Content Include="content\Images\A22.jpg" />
+    <Content Include="content\Images\A3.jpg" />
+    <Content Include="content\Images\A4.jpg" />
+    <Content Include="content\Images\A6.jpg" />
+    <Content Include="content\Images\AA.jpg" />
+    <Content Include="content\Images\alert.gif" />
+    <Content Include="content\Images\alert1.gif" />
+    <Content Include="content\Images\B1.jpg" />
+    <Content Include="content\Images\B2.jpg" />
+    <Content Include="content\Images\B3.jpg" />
+    <Content Include="content\Images\B4.jpg" />
+    <Content Include="content\Images\B5.jpg" />
+    <Content Include="content\Images\B6.jpg" />
+    <Content Include="content\Images\BA.jpg" />
+    <Content Include="content\Images\BBBB.jpg" />
+    <Content Include="content\Images\BD!.jpg" />
+    <Content Include="content\Images\BG.jpeg" />
+    <Content Include="content\Images\BH.jpg" />
+    <Content Include="content\Images\BK.jpg" />
+    <Content Include="content\Images\BK.png" />
+    <Content Include="content\Images\BL.png" />
+    <Content Include="content\Images\BND.jpg" />
+    <Content Include="content\Images\BW1.jpg" />
+    <Content Include="content\Images\BW2.jpg" />
+    <Content Include="content\Images\BW3.jpg" />
+    <Content Include="content\Images\BW4.jpg" />
+    <Content Include="content\Images\BW5.jpg" />
+    <Content Include="content\Images\BW6.jpeg" />
+    <Content Include="content\Images\BW7.jpg" />
+    <Content Include="content\Images\BW8.jpg" />
+    <Content Include="content\Images\BW9.jpeg" />
+    <Content Include="content\Images\BWH.jpg" />
+    <Content Include="content\Images\CCK.jpg" />
+    <Content Include="content\Images\CD.jpg" />
+    <Content Include="content\Images\CH.jpg" />
+    <Content Include="content\Images\CHH.jpg" />
+    <Content Include="content\Images\Con1.jpg" />
+    <Content Include="content\Images\Con2.jpg" />
+    <Content Include="content\Images\Con3.jpg" />
+    <Content Include="content\Images\Con6.jpg" />
+    <Content Include="content\Images\CONt.jpg" />
+    <Content Include="content\Images\D.jpeg" />
+    <Content Include="content\Images\DD.jpg" />
+    <Content Include="content\Images\Dep.jpg" />
+    <Content Include="content\Images\f1.jpg" />
+    <Content Include="content\Images\f10.jpg" />
+    <Content Include="content\Images\f4.jpg" />
+    <Content Include="content\Images\f5.jpg" />
+    <Content Include="content\Images\f6.jpg" />
+    <Content Include="content\Images\f7.jpg" />
+    <Content Include="content\Images\f8.jpg" />
+    <Content Include="content\Images\f9.jpg" />
+    <Content Include="content\Images\ff2.jpg" />
+    <Content Include="content\Images\ff4.jpg" />
+    <Content Include="content\Images\G1.jpg" />
+    <Content Include="content\Images\G2.jpg" />
+    <Content Include="content\Images\G4.jpg" />
+    <Content Include="content\Images\G5.jpg" />
+    <Content Include="content\Images\G6.jpg" />
+    <Content Include="content\Images\Garden1.jpg" />
+    <Content Include="content\Images\GBB.jpg" />
+    <Content Include="content\Images\gg.jfif" />
+    <Content Include="content\Images\GG.jpg" />
+    <Content Include="content\Images\GGF2.gif" />
+    <Content Include="content\Images\GGK3.gif" />
+    <Content Include="content\Images\GGKF.gif" />
+    <Content Include="content\Images\GH1.png" />
+    <Content Include="content\Images\GHH.gif" />
+    <Content Include="content\Images\GHH1.gif" />
+    <Content Include="content\Images\GHH2.gif" />
+    <Content Include="content\Images\GHH3.gif" />
+    <Content Include="content\Images\GHH4.gif" />
+    <Content Include="content\Images\GHH5.gif" />
+    <Content Include="content\Images\GHH6.gif" />
+    <Content Include="content\Images\H1.jpg" />
+    <Content Include="content\Images\H3.jpg" />
+    <Content Include="content\Images\H4.jpg" />
+    <Content Include="content\Images\H5.jpg" />
+    <Content Include="content\Images\HA.jpg" />
+    <Content Include="content\Images\HA1.jpg" />
+    <Content Include="content\Images\HA2.jpg" />
+    <Content Include="content\Images\HA3.jpg" />
+    <Content Include="content\Images\HA4.jpg" />
+    <Content Include="content\Images\HA5.jpg" />
+    <Content Include="content\Images\HD.jpg" />
+    <Content Include="content\Images\HD1.jpg" />
+    <Content Include="content\Images\HD2.jpg" />
+    <Content Include="content\Images\HHHH.jpg" />
+    <Content Include="content\Images\Hk.jpg" />
+    <Content Include="content\Images\HK2.jpg" />
+    <Content Include="content\Images\House.jpg" />
+    <Content Include="content\Images\Housealert.jpg" />
+    <Content Include="content\Images\K1.jpg" />
+    <Content Include="content\Images\k2.jpg" />
+    <Content Include="content\Images\k3.jpg" />
+    <Content Include="content\Images\k4.jpg" />
+    <Content Include="content\Images\k5.jpg" />
+    <Content Include="content\Images\kC.jpg" />
+    <Content Include="content\Images\kh1.jpg" />
+    <Content Include="content\Images\kh2.jpg" />
+    <Content Include="content\Images\kh3.jpg" />
+    <Content Include="content\Images\kh4.jpg" />
+    <Content Include="content\Images\kh5.jpg" />
+    <Content Include="content\Images\kh6.jpg" />
+    <Content Include="content\Images\khh8.jpg" />
+    <Content Include="content\Images\khh9.jpg" />
+    <Content Include="content\Images\Khushipic.jpeg" />
+    <Content Include="content\Images\KK1.jpg" />
+    <Content Include="content\Images\KK2.jpg" />
+    <Content Include="content\Images\KK3.jpg" />
+    <Content Include="content\Images\KK4.jpg" />
+    <Content Include="content\Images\KK5.jpg" />
+    <Content Include="content\Images\KK6.jpg" />
+    <Content Include="content\Images\KKKKK.jpg" />
+    <Content Include="content\Images\LL.jpg" />
+    <Content Include="content\Images\LLK-removebg-preview.png" />
+    <Content Include="content\Images\LLLL.jpg" />
+    <Content Include="content\Images\Login.jpg" />
+    <Content Include="content\Images\Logo2.jpg" />
+    <Content Include="content\Images\M - Copy.jpg" />
+    <Content Include="content\Images\MH1.jpg" />
+    <Content Include="content\Images\MH2.jpg" />
+    <Content Include="content\Images\MH3.png" />
+    <Content Include="content\Images\MH4.jpg" />
+    <Content Include="content\Images\MH5.jpg" />
+    <Content Include="content\Images\MH6.jpeg" />
+    <Content Include="content\Images\MH7.jpg" />
+    <Content Include="content\Images\MH8.jpg" />
+    <Content Include="content\Images\MH9.jpg" />
+    <Content Include="content\Images\N.jpg" />
+    <Content Include="content\Images\N1.jpg" />
+    <Content Include="content\Images\N2.jpg" />
+    <Content Include="content\Images\N3.jpg" />
+    <Content Include="content\Images\N5.jpg" />
+    <Content Include="content\Images\N6.jfif" />
+    <Content Include="content\Images\N7.jfif" />
+    <Content Include="content\Images\NNN.jpg" />
+    <Content Include="content\Images\PH.jpg" />
+    <Content Include="content\Images\PH1.jpg" />
+    <Content Include="content\Images\PH3.jpg" />
+    <Content Include="content\Images\PH4.jpg" />
+    <Content Include="content\Images\PH5.jpg" />
+    <Content Include="content\Images\PH6.jpg" />
+    <Content Include="content\Images\PH8.jpg" />
+    <Content Include="content\Images\PH9.jpg" />
+    <Content Include="content\Images\PPH.jpg" />
+    <Content Include="content\Images\PPPH.jpg" />
+    <Content Include="content\Images\Pro1.jpg" />
+    <Content Include="content\Images\Profile.jpg" />
+    <Content Include="content\Images\RH.jpg" />
+    <Content Include="content\Images\RH1.jpg" />
+    <Content Include="content\Images\RH2.jpg" />
+    <Content Include="content\Images\RH3.jpg" />
+    <Content Include="content\Images\RH4.jpg" />
+    <Content Include="content\Images\RH5.jpg" />
+    <Content Include="content\Images\RH6.jpg" />
+    <Content Include="content\Images\RH7.jpg" />
+    <Content Include="content\Images\RH8.jpg" />
+    <Content Include="content\Images\RH9.jpg" />
+    <Content Include="content\Images\Screenshot %283%29.png" />
+    <Content Include="content\Images\SH2.jpg" />
+    <Content Include="content\Images\SH3.jpg" />
+    <Content Include="content\Images\SH4.png" />
+    <Content Include="content\Images\SH5.jpg" />
+    <Content Include="content\Images\SH6.jpg" />
+    <Content Include="content\Images\SH7.jpg" />
+    <Content Include="content\Images\SH8.jpg" />
+    <Content Include="content\Images\SH9.jpg" />
+    <Content Include="content\Images\SK1.jfif" />
+    <Content Include="content\Images\SS1.jpg" />
+    <Content Include="content\Images\SSH1.jpg" />
+    <Content Include="content\Images\SSS1.jpg" />
+    <Content Include="content\Images\T.jpg" />
+    <Content Include="content\Images\T4.jpg" />
+    <Content Include="content\Images\T9.jpg" />
+    <Content Include="content\Images\YH.jpg" />
+    <Content Include="content\Images\YH1.jpg" />
+    <Content Include="content\Images\YH2.jpg" />
+    <Content Include="content\Images\YH3.jpg" />
+    <Content Include="content\Images\YH4.jpg" />
+    <Content Include="content\Images\YH5.jpg" />
+    <Content Include="content\Images\YH6.jpg" />
+    <Content Include="content\Images\YH7.jpg" />
+    <Content Include="content\Images\YH8.jpg" />
+    <Content Include="content\Images\YH9.jpg" />
+    <Content Include="content\Images\YH^.jpg" />
+    <Content Include="content\js\bootstrap.min.js" />
+    <Content Include="content\js\jquery-3.6.0.min.js" />
+    <Content Include="content\Style\bootstrap.min.css" />
+    <Content Include="Global.asax" />
+    <Content Include="Models\Model1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\Model1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.cs</LastGenOutput>
+    </Content>
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Code\Cryptography.cs" />
+    <Compile Include="App_Code\EmailSender.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AdminController.cs" />
+    <Compile Include="Controllers\ClientController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Client_Master.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Decorater_Master.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Design_Master.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EnquiryTable.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Feedback.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ForgotPassword.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Login.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Notification.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Upload.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\web.config" />
+    <Content Include="content\Images\A5.webp" />
+    <Content Include="content\Images\BB1.webp" />
+    <Content Include="content\Images\default user pic.webp" />
+    <Content Include="content\Images\f11.webp" />
+    <EntityDeploy Include="Models\Model1.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model1.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\Model1.edmx.diagram">
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Content>
+    <None Include="packages.config" />
+    <Content Include="Views\Home\Shared\HomeLayout.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\NewDesigns.cshtml" />
+    <Content Include="Views\Home\Bedroom_Design.cshtml" />
+    <Content Include="Views\Home\Hall_Design.cshtml" />
+    <Content Include="Views\Home\Garden_Design.cshtml" />
+    <Content Include="Views\Home\KidsRoom_Design.cshtml" />
+    <Content Include="Views\Home\House_Architecture.cshtml" />
+    <Content Include="Views\Home\Developers_page.cshtml" />
+    <Content Include="Views\Home\Client_Registration.cshtml" />
+    <Content Include="Views\Home\Decoration_Registration.cshtml" />
+    <Content Include="Views\Home\Contacts.cshtml" />
+    <Content Include="Views\Home\Decorator_Login.cshtml" />
+    <Content Include="Views\Home\Design_Category.cshtml" />
+    <Content Include="Views\Client\Shared\ClientLayout.cshtml" />
+    <Content Include="Views\Client\Welcome.cshtml" />
+    <Content Include="Views\Home\HomeDesign.cshtml" />
+    <Content Include="Views\Home\BlackHome.cshtml" />
+    <Content Include="Views\Home\RedHome.cshtml" />
+    <Content Include="Views\Home\WhiteHome.cshtml" />
+    <Content Include="Views\Home\PinkHome.cshtml" />
+    <Content Include="Views\Home\YellowHome.cshtml" />
+    <Content Include="Views\Client\FindDesigner.cshtml" />
+    <Content Include="Views\Client\TopDesigns.cshtml" />
+    <Content Include="Views\Client\MyDesigners.cshtml" />
+    <Content Include="Views\Client\MyProfile.cshtml" />
+    <Content Include="Views\Client\ChangePassword.cshtml" />
+    <Content Include="Views\Client\UploadFile.cshtml" />
+    <Content Include="Views\Client\Feedback.cshtml" />
+    <Content Include="Views\Client\Shared\Admin_Layout.cshtml" />
+    <Content Include="Views\Admin\Welcome.cshtml" />
+    <Content Include="Views\Admin\PostDesigns.cshtml" />
+    <Content Include="Views\Admin\AddNotification.cshtml" />
+    <Content Include="Views\Admin\Feedback.cshtml" />
+    <Content Include="Views\Admin\MyProfile.cshtml" />
+    <Content Include="Views\Admin\EnquiryManagement.cshtml" />
+    <Content Include="Views\Admin\ManageAlert.cshtml" />
+    <Content Include="Views\Admin\UpdateNotification.cshtml" />
+    <Content Include="Views\Admin\ChangePassword.cshtml" />
+    <Content Include="Views\Admin\MyClients.cshtml" />
+    <Content Include="Views\Admin\ComposeOnEmail.cshtml" />
+    <Content Include="Views\Admin\DesignRequest.cshtml" />
+    <Content Include="Views\Admin\MyDesign.cshtml" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Views\Default\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>51121</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44312/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

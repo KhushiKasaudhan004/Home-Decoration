@@ -1,0 +1,51 @@
+﻿
+@{
+    ViewBag.Title = "TopDesigns";
+    Layout = "~/Views/Client/Shared/ClientLayout.cshtml";
+}
+
+@using Home_Decoration.Models
+@model IEnumerable<Design_Master>
+    <div row>
+        <div class="col-sm-12">
+            <p style="text-align:center;font-size:50px;color:blue;padding-top:20px;font-family:Algerian">Designers</p>
+        </div>
+    </div>
+<div class="row">
+    <div class="col-sm-12" style="padding-top:30px;">
+        <table class="table table-hover table-bordered">
+            <thead>
+                <tr class="table-primary" align="center">
+                    <th scrope="col">DesignId</th>
+                    <th scrope="col">Title</th>
+                    <th scrope="col">Description</th>
+                    <th scrope="col">ForClient</th>
+                    <th scrope="col">UploadedBy</th>
+                    <th scrope="col">Upload_dt</th>
+                    <th scrope="col">Download</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    foreach (Design_Master e in Model)
+                    {
+                        <tr>
+                            <td>@e.DesignId</td>
+                            <td>@e.Title</td>
+                            <td>@e.Description</td>
+                            <td>@e.ForClient</td>
+                            <td>@e.UploadedBy                 
+                            </td>
+                            <td>@e.Upload_dt</td>
+                            <td>
+                                <a href="/content/DesignFiles/@e.FileName" download>Download</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+

@@ -1,0 +1,48 @@
+﻿
+@{
+    ViewBag.Title = "DesignRequest";
+    Layout = "~/Views/Client/Shared/Admin_Layout.cshtml";
+}
+@using Home_Decoration.Models
+@model IEnumerable<Upload>
+    <div class="row">
+        <div class="col-sm-12">
+            <p style="text-align:center;font-size:50px;font-family:Algerian;color:blue;padding-top:20px;">Design Request</p>
+        </div>
+    </div>
+<div class="row">
+    <div class="col-sm-12" style="overflow:scroll;padding-top:20px;">
+        <table class="table table-hover table-bordered">
+            <thead>
+                <tr class="table-primary" align="center">
+                    <th scrope="col">UploadId</th>
+                    <th scrope="col">UploadedBy</th>
+                    <th scrope="col">Title</th>
+                    <th scrope="col">Description</th>
+                    <th scrope="col">FileName</th>
+                    <th scrope="col">Uploaded_On</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    foreach (Upload e in Model)
+                    {
+                        <tr>
+                            <td>@e.UploadId</td>
+                            <td>@e.UploadedBy</td>
+                            <td>@e.Title</td>
+                            <td>@e.Description</td>
+                            <td>
+                                @e.FileName
+                             </td>   
+                            <td>@e.Uploaded_On</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+

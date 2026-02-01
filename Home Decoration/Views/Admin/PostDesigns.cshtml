@@ -1,0 +1,60 @@
+﻿
+@{
+    ViewBag.Title = "PostDesigns";
+    Layout = "~/Views/Client/Shared/Admin_Layout.cshtml";
+}
+@using Home_Decoration.Models
+@model IEnumerable<Client_Master>
+<style>
+    .form-control{
+        margin:30px 0px;
+    }
+    #posts{
+        box-shadow:10px 10px 10px 10px gray;
+    }
+    #PD {
+        background-image: url('../../content/Images/kh5.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+</style>
+<script>
+        $(document).ready(function () {
+
+            var x = $("#presponse").text().trim();
+            if (x.length > 0) {
+                $("#presponse").fadeIn(150).delay(3500).fadeOut(1500);
+            }
+        });
+</script>
+<div class="row" id="PD">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-6">
+
+        <div class="row">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-10" id="posts" style="margin-top:120px;margin-bottom:120px;min-height:600px;border:2px solid black;border-radius:20px;padding-bottom:20px;" />
+            <p style="font-size:40px;text-align:center;color:blue;">Post a Design</p>
+            <p class="text-center h3" style="color:red;">@ViewBag.Result</p>
+            <form action="/Admin/PostDesigns" method="post" enctype="multipart/form-data">
+                <input type="text" id="title" name="Title" placeholder="Title of the design" class="form-control" />
+                <textarea class="form-control" id="msg" name="Description" placeholder="Description of Design" style="resize:none;" rows="4"></textarea>
+                <select id="post" name="ForClient" class="form-control">
+                    <option value="">For Client</option>
+                    @{
+                        foreach (Client_Master cm in Model)
+                        {
+                            <option value="@cm.EmailId">@cm.Name (@cm.EmailId)</option>
+                        }
+                    }
+                </select>
+                <h6 style="color:white;"> Choose Design File:</h6> <input type="file" name="dfile" class="form-control" /><br />
+                <input type="submit" id="btn" name="btn" placeholder="Upload" class=" btn-block btn btn-success" />
+            </form>
+        </div>
+        <div class="col-sm-1"></div>
+    </div>
+    <div class="col-sm-3"></div>
+</div>
+   
+

@@ -1,0 +1,53 @@
+﻿
+@{
+    ViewBag.Title = "MyClients";
+    Layout = "~/Views/Client/Shared/Admin_Layout.cshtml";
+}
+
+@using Home_Decoration.Models
+@model IEnumerable<Client_Master>
+<div class="row">
+    <div class="col-sm-12">
+        <p  style="text-align:center;font-size:50px;font-family:Algerian;color:blue;">
+            My Client
+        </p>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12" style="overflow:scroll;padding-top:20px;">
+        <table class="table table-hover table-bordered">
+            <thead>
+                <tr class="table-primary" align="center">
+                    <th scrope="col">EmailID</th>
+                    <th scrope="col">Name</th>
+                    <th scrope="col">Gender</th>
+                    <th scrope="col">MobileNo</th>
+                    <th scrope="col">Requirement</th>
+                    <th scrope="col">SiteAddress</th>
+                    <th scrope="col">NeedDesignFor</th>
+                    <th scrope="col">Reg_Dt</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    foreach (Client_Master e in Model)
+                    {
+                        <tr>
+                            <td>@e.Name</td>
+                            <td>@e.Gender</td>
+                            <td>@e.EmailId</td>
+                            <td>@e.MobileNo</td>
+                            <td>@e.Requirement</td>
+                            <td>@e.SiteAddress</td>
+                            <td>@e.NeedDesignFor</td>
+                            <td>@e.Reg_Dt</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+

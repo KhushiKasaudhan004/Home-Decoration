@@ -1,0 +1,50 @@
+﻿
+@{
+    ViewBag.Title = "Welcome";
+    Layout = "~/Views/Client/Shared/ClientLayout.cshtml";
+}
+<style>
+    .navbox {
+        background-color:#872843;
+        margin: 40px;
+        min-height: 100px;
+        padding: 5%;
+        color: white;
+        text-decoration: none;
+        text-align: center;
+    }
+    
+    .navbox:hover {
+        background-color:#3300ff;
+        color: white;
+        text-decoration: none;
+    }
+
+    #main {
+        background-image: url('../../content/Images/BK.png');
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+</style>
+<!--Main  body start-->
+<div class="row" id="main" style="min-height:550px;">
+
+    <div class="col-sm-1"></div>
+    <div class="col-sm-10">
+        <div class="row text-white align-items-center" style="padding:0% 0% 0% 5%">
+            <a href="/Client/FindDesigner" class="col-sm-3 navbox"><i class="bi bi-search h1"></i><div class="h5">Find Designer</div></a>
+            <a href="/Client/TopDesigns" class="col-sm-3 navbox"><i class="bi bi-window-stack h1"></i><div class="h5">Top Designer</div></a>
+            <a href="/Client/MyDesigners" class="col-sm-3 navbox"> <i class="bi bi-calendar3-event h1"></i><div class="h5">My Designers</div></a>
+
+        </div>
+        <div class="row text-white align-items-center" style="padding:0% 0% 0% 5%">
+            <a href="/Client/MyProfile" class="col-sm-3 navbox"><i class="bi bi-file-earmark-ppt h1"></i><div class="h5">My Profile</div></a>
+            <a href="/Client/Feedback" class="col-sm-3 navbox"> <i class="bi bi-back h1"></i><div class="h5">feedback</div></a>
+            <a href="/Client/ChangePassword" class="col-sm-3 navbox"><i class="bi bi-pass h1"></i><div class="h5">Change Password</div></a>
+
+        </div>
+    </div>
+    <div class="col-sm-1"></div>
+</div>
+
+<!--Main body end-->

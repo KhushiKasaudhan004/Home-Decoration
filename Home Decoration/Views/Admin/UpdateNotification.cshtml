@@ -1,0 +1,28 @@
+﻿
+@{
+    ViewBag.Title = "UpdateNotification";
+    Layout = "~/Views/Client/Shared/Admin_Layout.cshtml";
+}
+<style>
+    .form-control{
+        margin:30px 0px;
+    }
+</style>
+<div class="row" id="Up" style="min-height:700px;">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-6">
+        <h1 class="text-center text-info ">Update Notification</h1>
+        <p id="preponse" class="bg-warning text-danger text-center h4" style="min-height:40px;width:100%;padding:10px;display:none;">@ViewBag.Result</p>
+        <div class="row">
+            <div class="col-sm-12 bg-info" id="newsupdate" style="padding:30px 30px;border-radius:8px;">
+                <form action="/Admin/UpdateNotification" method="post" enctype="multipart/form-data">
+                    <!--Description-->
+                    <input type="hidden" name="NotificationId" value="@Model.NotificationId" />
+                    <textarea class="form-control"  rows="10" style="resize:none;" name="Message" id="updesc">@Model.Message</textarea>
+                    <button type="submit" class="btn btn-block btn-success" id="btndes">Save</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+</div>

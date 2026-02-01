@@ -1,0 +1,89 @@
+﻿
+@{
+    ViewBag.Title = "Feedback";
+    Layout = "~/Views/Client/Shared/Admin_Layout.cshtml";
+}
+
+@using Home_Decoration.Models
+@model IEnumerable<Feedback>
+    <div class="row">
+        <div class="col-sm-12">
+            <p style="font-size:50px;text-align:center;font-family:Algerian;color:blue;padding-top:20px;">FEEDBAck</p>
+        </div>
+    </div>
+<div class="row"style="background-color:antiquewhite;">
+    <div class="col-sm-12" style="overflow:scroll;padding-top:20px;">
+        <table class="table table-hover table-bordered">
+            <thead>
+                <tr class="table-primary" align="center">
+                    <th scrope="col">FeedbackId</th>
+                    <th scrope="col">FeedbackTitle</th>
+                    <th scrope="col">Description</th>
+                    <th scrope="col">UserId</th>
+                    <th scrope="col">Feedback_Dt</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    foreach (Feedback e in Model)
+                    {
+                        <tr>
+                            <td>@e.FeedbackId</td>
+                            <td>@e.FeedbackTitle</td>
+                            <td>@e.Description</td>
+                            <td>@e.UserId</td>
+                            <td>@e.Feedback_DT</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

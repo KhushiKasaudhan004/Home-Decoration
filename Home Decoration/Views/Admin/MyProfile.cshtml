@@ -1,0 +1,101 @@
+﻿
+@{
+    ViewBag.Title = "MyProfile";
+    Layout = "~/Views/Client/Shared/Admin_Layout.cshtml";
+}
+
+@using Home_Decoration.Models;
+@model Decorater_Master
+<script>
+     $(document).ready(function () {
+         $("#ExpertiesArea").val("@Model.ExpertiesArea");
+         $("#YearOfExperience").val("@Model.YearOfExperience");
+     });
+</script>
+<style>
+    #userpic {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        border: 1px solid black;
+    }
+
+    .form-control {
+        margin: 30px 0px;
+    }
+    #pro {
+        background-image: url('../../content/Images/Profile.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+</style>
+<div class="row" id="pro"/>
+<div class="col-sm-1"></div>
+<div class="col-sm-5  border border-primary rounded  bg-light" id="profilebox" style="padding:2% ;margin-top:30px;margin-bottom:30px; background-color:#00b4ff">
+    <h1 class="text-center text-primary">My Profile</h1>
+      <p class="text-center bg.info h4">@ViewBag.Message</p>
+    <form action="/Admin/MyProfile" method="post" enctype="multipart/form-data">
+        <div class="3col-sm-6"></div>
+        <div class="col-sm-12">
+            <div class="row">
+                <div class="col-sm-1"></div>
+                <div class="col-sm-10 text-center" />
+                <!-- Profile Pic -->
+
+                <img src="~/content/DecoratorPics/@Model.ProfilePic" id="userpic" />
+                <div style="min-height: 75px;">
+                    <input type="file" name="ProfilePic" id="usernpic">
+                </div>
+                <p style="text-align:center;font-size:30px;">Welcome</p>
+            </div>
+            <div class="col-sm-12">
+                <!--EmailId-->
+                <span class="form-control" style="cursor: not-allowed;">@Model.EmailId</span>
+                <!-- Name -->
+                <input type="text" class="form-control" value="@Model.Name" placeholder="Name" name="txtname" id="txtname">
+                <!-- Gender -->
+                <div class="form-control">
+                    @{
+                        if (Model.Gender == "Male")
+                        {
+                            <input type="radio" value="Male" name="Gender" checked /><span>Male</span>
+                            <input type="radio" value="Male" name="Gender" /><span>Female</span>
+                        }
+                        else
+                        {
+                            <input type="radio" value="Male" name="Gender" /><span>Male</span>
+                            <input type="radio" value="Male" name="Gender" checked /><span>Female</span>
+                        }
+                    }
+                </div>
+                <!--MobileNo-->
+                <input type="number" class="form-control" value="@Model.MobileNo" placeholder="Mobile No" name="MobileNo" id="MobileNo" />
+                <!--Destiption-->
+                <input type="text" class="form-control" placeholder="Desicreption your requirment" value="@Model.Description" name="Description" id="Description" />
+                <!--Year of Experience-->
+                <select name="YearOfExperience" id="YearOfExperience" class="form-control">
+                    <option value="">Year Of Experience</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>5</option>
+                </select>
+                <!--ExpertiesArea-->
+                <select name="ExpertiesArea" id="Design" class="form-control">
+                    <option value="">ExpertiesArea</option>
+                    <option>Badroom Design</option>
+                    <option>Hall Design</option>
+                    <option>Kids Design</option>
+                    <option>All Designs</option>
+                </select>
+                <input type="submit" name="BtnRegister" id="BtnRegister" class="btn btn-success" value="Save Profile" />
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="col-sm-6">
+</div>
+
+
+

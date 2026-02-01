@@ -1,0 +1,78 @@
+﻿
+@{
+    ViewBag.Title = "UploadFile";
+    Layout = "~/Views/Client/Shared/ClientLayout.cshtml";
+}
+<style>
+    .form-control {
+        margin: 30px 0px;
+    }
+    #uploadbox {
+        min-height: 400px;
+        padding: 3%;
+        border-radius: 5px;
+    }
+    .err{
+        color:red;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+    $("#upload").click(function () {
+        var title, des, upfile, status = true;
+        title = $("#uptopic").val().trim();
+        des = $("#Description").val().trim();
+        upfile = $("#upfile").val().trim();
+        $(".err").remove();
+        //validation titile
+        if (title.length == 0) {
+            status = false;
+            $("#uptopic").after("<span class='err'>Please enter Your topic.</span>");
+        }
+        //validation des
+        if (des.length == 0) {
+            status = false;
+            $("#Description").after("<span class='err'>Please enter your description</span>");
+        }
+        if (upfile.length == 0) {
+            status = false;
+            $("#upfile").after("<span class='err'>Please choose a file to upload.</span>");
+        }
+        return status;
+    })
+    })
+</script>
+<style>
+    #up {
+        background-image: url('../../content/Images/12345.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+</style>
+<!-- Main Body -->
+
+<div class="row" id="up" style="min-height: 600px;">
+    <div class="col-sm-4"></div>
+    <div class="col-sm-4" style="margin:50px 0px ;">
+       
+        <div class="row">
+            <div class="col-sm-12 " id="uploadbox" style="border-radius:20px; border:2px solid black;padding-top:20px;padding-bottom:20px;">
+                <form action="/Client/UploadFile" method="post" enctype="multipart/form-data">
+                    <h1 class="text-center " style="color:blue;">Upload</h1>
+                    <p id="presponse" class="bg-warning text-danger  text-center h4 bg-transparent" style=" min-height:40px;width:100% ; padding:10px;display:none;">@ViewBag.Result</p>
+                    <!-- Title -->
+                    <input type="text" name="Title" id="uptopic" placeholder="Topic/Title" class="form-control" />
+                    <!-- Description -->
+                    <textarea class="form-control" placeholder="Description....." rows="5" style="resize: none;" name="Description" id="Description"></textarea>
+                    <div class="form-control">
+                        Select Document: <input type="file" name="upfile" id="upfile">
+                    </div>
+                    <button type="submit" class="btn btn-block btn-success" id="upload">Upload</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4"></div>
+</div>
+
+<!-- Main Body -->

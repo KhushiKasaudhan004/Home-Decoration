@@ -1,0 +1,397 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="HomeDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Client_Master">
+          <Key>
+            <PropertyRef Name="EmailId" />
+          </Key>
+          <Property Name="Name" Type="varchar" MaxLength="60" />
+          <Property Name="Gender" Type="varchar" MaxLength="10" />
+          <Property Name="EmailId" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="MobileNo" Type="varchar" MaxLength="20" />
+          <Property Name="Requirement" Type="varchar" MaxLength="200" />
+          <Property Name="SiteAddress" Type="varchar" MaxLength="100" />
+          <Property Name="NeedDesignFor" Type="varchar" MaxLength="50" />
+          <Property Name="Reg_Dt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Decorater_Master">
+          <Key>
+            <PropertyRef Name="EmailId" />
+          </Key>
+          <Property Name="Name" Type="varchar" MaxLength="50" />
+          <Property Name="Gender" Type="varchar" MaxLength="15" />
+          <Property Name="EmailId" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="MobileNo" Type="varchar" MaxLength="20" />
+          <Property Name="ExpertiesArea" Type="varchar" MaxLength="100" />
+          <Property Name="YearOfExperience" Type="int" />
+          <Property Name="Description" Type="varchar" MaxLength="300" />
+          <Property Name="ProfilePic" Type="varchar" MaxLength="200" />
+          <Property Name="Reg_dt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Design_Master">
+          <Key>
+            <PropertyRef Name="DesignId" />
+          </Key>
+          <Property Name="DesignId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Title" Type="varchar" MaxLength="100" />
+          <Property Name="Description" Type="varchar" MaxLength="300" />
+          <Property Name="ForClient" Type="varchar" MaxLength="100" />
+          <Property Name="FileName" Type="varchar" MaxLength="150" />
+          <Property Name="UploadedBy" Type="varchar" MaxLength="200" />
+          <Property Name="Upload_dt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="EnquiryTable">
+          <Key>
+            <PropertyRef Name="EnquiryId" />
+          </Key>
+          <Property Name="EnquiryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="60" />
+          <Property Name="EmailId" Type="varchar" MaxLength="200" />
+          <Property Name="MobileNo" Type="varchar" MaxLength="20" />
+          <Property Name="Message" Type="varchar" MaxLength="500" />
+          <Property Name="Enq_dt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Feedback">
+          <Key>
+            <PropertyRef Name="FeedbackId" />
+          </Key>
+          <Property Name="FeedbackId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FeedbackTitle" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="500" />
+          <Property Name="UserId" Type="varchar" MaxLength="100" />
+          <Property Name="Feedback_DT" Type="datetime" />
+        </EntityType>
+        <EntityType Name="ForgotPassword">
+          <Key>
+            <PropertyRef Name="ForgotId" />
+          </Key>
+          <Property Name="ForgotId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="varchar" MaxLength="150" />
+          <Property Name="code" Type="int" />
+          <Property Name="Isused" Type="bit" />
+          <Property Name="Date_Time" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Login">
+          <Key>
+            <PropertyRef Name="Userid" />
+          </Key>
+          <Property Name="Userid" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="UserType" Type="varchar" MaxLength="50" />
+          <Property Name="Pass" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Notification">
+          <Key>
+            <PropertyRef Name="NotificationId" />
+          </Key>
+          <Property Name="NotificationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Message" Type="varchar" MaxLength="250" />
+          <Property Name="Notification_dt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Upload">
+          <Key>
+            <PropertyRef Name="UploadId" />
+          </Key>
+          <Property Name="UploadId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UploadedBy" Type="varchar" MaxLength="100" />
+          <Property Name="Title" Type="varchar" MaxLength="100" />
+          <Property Name="Description" Type="varchar" MaxLength="500" />
+          <Property Name="FileName" Type="varchar" MaxLength="200" />
+          <Property Name="Uploaded_On" Type="datetime" />
+        </EntityType>
+        <Association Name="FK_Design_Master_Decorater_Master">
+          <End Role="Decorater_Master" Type="Self.Decorater_Master" Multiplicity="0..1" />
+          <End Role="Design_Master" Type="Self.Design_Master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Decorater_Master">
+              <PropertyRef Name="EmailId" />
+            </Principal>
+            <Dependent Role="Design_Master">
+              <PropertyRef Name="UploadedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="HomeDBModelStoreContainer">
+          <EntitySet Name="Client_Master" EntityType="Self.Client_Master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Decorater_Master" EntityType="Self.Decorater_Master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Design_Master" EntityType="Self.Design_Master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EnquiryTable" EntityType="Self.EnquiryTable" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Feedback" EntityType="Self.Feedback" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ForgotPassword" EntityType="Self.ForgotPassword" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Login" EntityType="Self.Login" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Notification" EntityType="Self.Notification" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Upload" EntityType="Self.Upload" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Design_Master_Decorater_Master" Association="Self.FK_Design_Master_Decorater_Master">
+            <End Role="Decorater_Master" EntitySet="Decorater_Master" />
+            <End Role="Design_Master" EntitySet="Design_Master" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="HomeDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Client_Master">
+          <Key>
+            <PropertyRef Name="EmailId" />
+          </Key>
+          <Property Name="Name" Type="String" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Name="Gender" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="EmailId" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="MobileNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Requirement" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="SiteAddress" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="NeedDesignFor" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Reg_Dt" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Decorater_Master">
+          <Key>
+            <PropertyRef Name="EmailId" />
+          </Key>
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Gender" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="EmailId" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="MobileNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ExpertiesArea" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="YearOfExperience" Type="Int32" />
+          <Property Name="Description" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+          <Property Name="ProfilePic" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Reg_dt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Design_Master" Relationship="HomeDBModel.FK_Design_Master_Decorater_Master" FromRole="Decorater_Master" ToRole="Design_Master" />
+        </EntityType>
+        <EntityType Name="EnquiryTable">
+          <Key>
+            <PropertyRef Name="EnquiryId" />
+          </Key>
+          <Property Name="EnquiryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Name="EmailId" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="MobileNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Message" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Enq_dt" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Feedback">
+          <Key>
+            <PropertyRef Name="FeedbackId" />
+          </Key>
+          <Property Name="FeedbackId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FeedbackTitle" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="UserId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Feedback_DT" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Login">
+          <Key>
+            <PropertyRef Name="Userid" />
+          </Key>
+          <Property Name="Userid" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UserType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Pass" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Notification">
+          <Key>
+            <PropertyRef Name="NotificationId" />
+          </Key>
+          <Property Name="NotificationId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Message" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Notification_dt" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Upload">
+          <Key>
+            <PropertyRef Name="UploadId" />
+          </Key>
+          <Property Name="UploadId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UploadedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="FileName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Uploaded_On" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityContainer Name="HomeDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Client_Master" EntityType="Self.Client_Master" />
+          <EntitySet Name="Decorater_Master" EntityType="Self.Decorater_Master" />
+          <EntitySet Name="EnquiryTables" EntityType="Self.EnquiryTable" />
+          <EntitySet Name="Feedbacks" EntityType="Self.Feedback" />
+          <EntitySet Name="Logins" EntityType="Self.Login" />
+          <EntitySet Name="Notifications" EntityType="Self.Notification" />
+          <EntitySet Name="Uploads" EntityType="Self.Upload" />
+          <EntitySet Name="Design_Master" EntityType="HomeDBModel.Design_Master" />
+          <EntitySet Name="ForgotPasswords" EntityType="HomeDBModel.ForgotPassword" />
+          <AssociationSet Name="FK_Design_Master_Decorater_Master" Association="HomeDBModel.FK_Design_Master_Decorater_Master">
+            <End Role="Decorater_Master" EntitySet="Decorater_Master" />
+            <End Role="Design_Master" EntitySet="Design_Master" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Design_Master">
+          <Key>
+            <PropertyRef Name="DesignId" />
+          </Key>
+          <Property Name="DesignId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+          <Property Name="ForClient" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="FileName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="UploadedBy" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Upload_dt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Decorater_Master" Relationship="HomeDBModel.FK_Design_Master_Decorater_Master" FromRole="Design_Master" ToRole="Decorater_Master" />
+        </EntityType>
+        <EntityType Name="ForgotPassword">
+          <Key>
+            <PropertyRef Name="ForgotId" />
+          </Key>
+          <Property Name="ForgotId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="code" Type="Int32" />
+          <Property Name="Isused" Type="Boolean" />
+          <Property Name="Date_Time" Type="DateTime" Precision="3" />
+        </EntityType>
+        <Association Name="FK_Design_Master_Decorater_Master">
+          <End Type="HomeDBModel.Decorater_Master" Role="Decorater_Master" Multiplicity="0..1" />
+          <End Type="HomeDBModel.Design_Master" Role="Design_Master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Decorater_Master">
+              <PropertyRef Name="EmailId" />
+            </Principal>
+            <Dependent Role="Design_Master">
+              <PropertyRef Name="UploadedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="HomeDBModelStoreContainer" CdmEntityContainer="HomeDBEntities">
+          <EntitySetMapping Name="Client_Master">
+            <EntityTypeMapping TypeName="HomeDBModel.Client_Master">
+              <MappingFragment StoreEntitySet="Client_Master">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="Requirement" ColumnName="Requirement" />
+                <ScalarProperty Name="SiteAddress" ColumnName="SiteAddress" />
+                <ScalarProperty Name="NeedDesignFor" ColumnName="NeedDesignFor" />
+                <ScalarProperty Name="Reg_Dt" ColumnName="Reg_Dt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Decorater_Master">
+            <EntityTypeMapping TypeName="HomeDBModel.Decorater_Master">
+              <MappingFragment StoreEntitySet="Decorater_Master">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="ExpertiesArea" ColumnName="ExpertiesArea" />
+                <ScalarProperty Name="YearOfExperience" ColumnName="YearOfExperience" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ProfilePic" ColumnName="ProfilePic" />
+                <ScalarProperty Name="Reg_dt" ColumnName="Reg_dt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EnquiryTables">
+            <EntityTypeMapping TypeName="HomeDBModel.EnquiryTable">
+              <MappingFragment StoreEntitySet="EnquiryTable">
+                <ScalarProperty Name="EnquiryId" ColumnName="EnquiryId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="Enq_dt" ColumnName="Enq_dt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Feedbacks">
+            <EntityTypeMapping TypeName="HomeDBModel.Feedback">
+              <MappingFragment StoreEntitySet="Feedback">
+                <ScalarProperty Name="FeedbackId" ColumnName="FeedbackId" />
+                <ScalarProperty Name="FeedbackTitle" ColumnName="FeedbackTitle" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Feedback_DT" ColumnName="Feedback_DT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Logins">
+            <EntityTypeMapping TypeName="HomeDBModel.Login">
+              <MappingFragment StoreEntitySet="Login">
+                <ScalarProperty Name="Userid" ColumnName="Userid" />
+                <ScalarProperty Name="UserType" ColumnName="UserType" />
+                <ScalarProperty Name="Pass" ColumnName="Pass" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Notifications">
+            <EntityTypeMapping TypeName="HomeDBModel.Notification">
+              <MappingFragment StoreEntitySet="Notification">
+                <ScalarProperty Name="NotificationId" ColumnName="NotificationId" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="Notification_dt" ColumnName="Notification_dt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Uploads">
+            <EntityTypeMapping TypeName="HomeDBModel.Upload">
+              <MappingFragment StoreEntitySet="Upload">
+                <ScalarProperty Name="UploadId" ColumnName="UploadId" />
+                <ScalarProperty Name="UploadedBy" ColumnName="UploadedBy" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="Uploaded_On" ColumnName="Uploaded_On" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Design_Master">
+            <EntityTypeMapping TypeName="HomeDBModel.Design_Master">
+              <MappingFragment StoreEntitySet="Design_Master">
+                <ScalarProperty Name="Upload_dt" ColumnName="Upload_dt" />
+                <ScalarProperty Name="UploadedBy" ColumnName="UploadedBy" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="ForClient" ColumnName="ForClient" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="DesignId" ColumnName="DesignId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ForgotPasswords">
+            <EntityTypeMapping TypeName="HomeDBModel.ForgotPassword">
+              <MappingFragment StoreEntitySet="ForgotPassword">
+                <ScalarProperty Name="Date_Time" ColumnName="Date_Time" />
+                <ScalarProperty Name="Isused" ColumnName="Isused" />
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="ForgotId" ColumnName="ForgotId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

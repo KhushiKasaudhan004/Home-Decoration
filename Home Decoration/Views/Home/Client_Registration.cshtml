@@ -1,0 +1,189 @@
+﻿
+@{
+    ViewBag.Title = "Client_Registration";
+    Layout = "~/Views/Home/Shared/HomeLayout.cshtml";
+}
+<style>
+    .controls.form-control {
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+
+    .container-fluid {
+        background-image: url('../../content/Images/BK.png');
+    }
+    .err{
+           color:red;
+    }
+</style>
+<script> $(document).ready(function () {
+        var x = $("#presponse").text().trim();
+        if (x.length > 0) {
+            $("#presponse").fadeIn(150).delay(3500).fadeOut(1500);
+        }
+
+
+
+     $("#BtnRegister").click(function () {
+         var name, email,mobileno,requirement,design,password,cpassword,address,status = true;
+         $(".err").remove();
+         name = $("#Name").val().trim();
+         email = $("#Email").val().trim();
+         mobileno = $("#Mobile").val().trim();
+         requirement = $("#Requirement").val().trim();
+         design = $("#Design").val().trim();
+         password = $("#Password").val().trim();
+         cpassword = $("#CPassword").val().trim();
+         address = $("#Address").val().trim();
+
+         //validate name;
+         if (name.length == 0) {
+             status = false;
+             $("#Name").after("<span class='err'> Please enter name .</span>")
+         }
+         else if (name.length < 2) {
+             status = false;
+             $("#Name").after("<span class='err'>Please enter your valid name.</span>")
+         }
+         else if(name.indexOf(' ') < 2){
+             status = false;
+             $("#Name").after("<span class='err'>Please enter your full name.<span>")
+         }
+         //validate email;
+         if (email.length == 0) {
+             status = false;
+             $("#Email").after("<span class='err'>Please enter your valid email.</span>")
+         }
+         //validate mobileno;
+         if (mobileno.length == 0) {
+             status = false;
+             $("#Mobile").after("<span class='err'>Please enter your Mobile no.</span>")
+         }
+         else if (mobileno.length !== 10) {
+             stalus = false;
+             $("#Mobile").after("<span class='err'>Please enter 10 digit mobile no.</span>")
+         }
+         //validate Desicreption your requirment;
+         if (requirement.length == 0){
+             status = false;
+             $("#Requirement").after("<span class='err'>Please enter your requirement.</span>")
+         }
+         // validate a select design;
+         if (design.length == 0) {
+             status = false;
+             $("#Design").after("<span class='err'>Please select a Design</span>")
+         }
+         // validate password;
+         if (password.length == 0) {
+             status = false;
+             $("#Password").after("<span class='err'>Please enter your password carefully.</span>")
+         }
+         //validate comform password;
+         if (cpassword.length == 0) {
+             status = false;
+             $("#CPassword").after("<span class='err'>It's ok Please enter your password.</span>")
+         }
+         //validate Address;
+         if (address.length == 0) {
+             status = false;
+             $("#Address").after("<span class='err'>Please enter your site address.</span>")
+         }
+         return status;
+     });
+    });
+</script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<div class="container-fluid">
+    <div class="row" id="bg">
+        <div class="col-sm-2"></div>
+        <div class="col-sm-8" style="background-color:#00aeff;margin-top:60px;padding-top:20px;min-height:400px; padding-bottom:25px; margin-bottom:60px;border-radius:20px;">
+            <div class="row">
+                <div class="col-sm-1"></div>
+                <div class="col-sm-10">
+                    <h2 class="text-center" style="color:white;">Client Registration</h2>
+                    <hr />
+                    <p id="presponse" class="bg-warning text-danger  text-center h4" style=" min-height:40px;width:100% ; padding:10px;display:none">@ViewBag.Result</p>
+                    <form action="/Home/Client_Registration" method="post" enctype="multipart/form-data">
+                        <div class="row controls">
+                            <div class="col-sm-6 my-3">
+                                <input type="text" id="Name" name="Name" placeholder="Name" class="form-control" />
+                            </div>
+                            <div class="col-sm-6 my-3">
+                                <span class="form-control">
+                                    Gender &nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;<input type="radio" name="Gender" value="Male" />Male
+                                    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;   <input type="radio" name="Gender" value="Female" />Female
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row controls">
+                            <div class="col-sm-6 my-3">
+                                <input type="email" id="Email" name="EmailId" placeholder="Email-Id" class="form-control" />
+                            </div>
+                            <div class="col-sm-6 my-3">
+                                <input type="number" id="Mobile" name="MobileNo" placeholder="MobileNo" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="row controls">
+                            <div class="col-sm-6 my-3">
+                                <input type="text" id="Requirement" name="Requirement" placeholder="Desicreption your requirment" class="form-control" />
+                            </div>
+
+
+
+                            <div class="col-sm-6 my-3">
+                                <select name="NeedDesignFor" id="NeedDesignFor" class="form-control">
+                                    <option value="">Select Design</option>
+                                    <option>Badroom Design</option>
+                                    <option>Hall Design</option>
+                                    <option>Kids Design</option>
+                                    <option>All Designs</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row controls">
+                            <div class="col-sm-6 my-3">
+                                <input type="password" id="Password" name="Pass" placeholder="Password" class="form-control" />
+                            </div>
+
+
+                            <div class="col-sm-6 my-3">
+                                <input type="password" id="CPassword" name="ConfPass" placeholder=" Comfirm Password" class="form-control" />
+                            </div>
+
+
+                        </div>
+                        <div class="row controls">
+                            <div class="col-sm-6 ">
+                                <textarea name="SiteAddress" id="SiteAddress" rows="3" placeholder="Site or building Address" class="form-control" style="resize:none;"></textarea>
+
+
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="g-recaptcha" data-sitekey="6Lc8LbEhAAAAAImQvL5agDNIqF0mDLWZA8Q9iAm7" rows="5"></div>
+
+                            </div>
+                        </div>
+                       <!---- <div class="row controls">
+                            <div class="col-sm-6 ">
+                                  <div class="g-recaptcha" data-sitekey="6Lc8LbEhAAAAAImQvL5agDNIqF0mDLWZA8Q9iAm7" rows="5"></div>
+                            </div>
+                            <div class="col-sm-6"></div>
+                        </div>-->
+
+                        <div class="row controls">
+                            <div class="col-sm-6 my-3">
+                                <input type="submit" name="BtnRegister" id="BtnRegister" class="btn btn-success btn-block" value="Register Now" />
+                            </div>
+
+
+                            <div class="col-sm-6 my-3">
+                                <input type="reset" name="BtnReset" id="BtnReset" class="btn btn-danger btn-block" value="Register Now" />
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

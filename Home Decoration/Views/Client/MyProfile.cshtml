@@ -1,0 +1,132 @@
+﻿
+@{
+    ViewBag.Title = "MyProfile";
+    Layout = "~/Views/Client/Shared/ClientLayout.cshtml";
+}
+@using Home_Decoration.Models;
+@model Client_Master
+    <style>
+        .err{
+            color:red;
+        }
+    </style>
+ <script>
+     $(document).ready(function () {
+         $("#NeedDesignFor").val("@Model.NeedDesignFor");
+         });
+ </script>
+<script>
+    $(document).ready(function () {
+        $("#BtnRegister").click(function () {
+            var name, mob, requirment, design, address, status = true;
+            $(".err").remove();
+            name = $("#Name").val().trim();
+            mob = $("#MobileNo").val().trim();
+            requirment = $("#Requirement").val().trim();
+            design = $("#NeedDesignFor").val().trim();
+            address = $("#address").val().trim();
+            //validation name
+            if (name.length == 0) {
+                status = false;
+                $("#Name").after("<span class='err'> Please enter name .</span>")
+            }
+            else if (name.length < 2) {
+                status = false;
+                $("#Name").after("<span class='err'>Please enter your valid name.</span>")
+            }
+            else if (name.indexOf(' ') < 2) {
+                status = false;
+                $("#Name").after("<span class='err'>Please enter your full name.<span>")
+            }
+            //validation mob
+            if (mob.length == 0) {
+                status = false;
+                $("#MobileNo").after("<span class='err'>Please enter your mobile number.</span>")
+            }
+            //validation requirment
+            if (requirment.length == 0) {
+                status = false;
+                $("#Requirement").after("<span class='err'>Please enter your requirment.</span>")
+            }
+            //validation design
+            if (design.length == 0) {
+                status = false;
+                $("#NeedDesignFor").after("<span class='err'>Please  enter your design.</span>")
+            }
+            //validation address
+            if (address.length == 0) {
+                status = false;
+                $("#address").after("<span class='err'>Please enter your address.</span>")
+            }
+            return status;
+        });
+    });
+</script>   
+<style>
+    .form-control{
+        margin:30px 0px;
+    }
+    #pro {
+        background-image: url('../../content/Images/Pro1.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+</style>
+
+<div class="row" id="pro"/>
+    <div class="col-sm-6"></div>
+    <div class="col-sm-5  border border-primary rounded  bg-light" id="profilebox"  style="padding:2% ;margin-top:30px;margin-bottom:30px; background-color:#00b4ff">
+        <h1 class="text-center text-primary">My Profile</h1>
+       <p class="text-center bg.red h4">@ViewBag.Message</p>
+        <form action="/Client/MyProfile" method="post" enctype="multipart/form-data">
+        <div class="col-sm-6"></div>
+        <div class="col-sm-12">
+            <div class="row">
+                <div class="col-sm-1"></div>
+                <div class="col-sm-10 text-center" />
+                    <!-- Profile Pic -->
+                    <p style="text-align:center;font-size:30px;">Welcome</p>
+                </div>
+            <div class="col-sm-12">
+                <!--EmailId-->
+                <span class="form-control" style="cursor: not-allowed;">@Model.EmailId</span>
+                <!-- Name -->
+                <input type="text" class="form-control" value="@Model.Name" placeholder="Name" name="txtname" id="txtname">
+                <!-- Gender -->
+                <div class="form-control">
+                    @{
+                        if (Model.Gender == "Male")
+                        {
+                            <input type="radio" value="Male" name="Gender" checked /><span>Male</span>
+                            <input type="radio" value="Male" name="Gender" /><span>Female</span>
+                        }
+                        else
+                        {
+                            <input type="radio" value="Male" name="Gender"  /><span>Male</span>
+                            <input type="radio" value="Male" name="Gender"  checked/><span>Female</span>
+                        }
+                    }
+                </div>
+                <!--MobileNo-->
+                <input type="number" class="form-control" value="@Model.MobileNo" placeholder="Mobile No" name="MobileNo" id="MobileNo" />
+                <!--Desicreption your requirment-->
+                <input type="text" class="form-control" placeholder="Desicreption your requirment" value="@Model.Requirement" name="Requirement" id="Requirement" />
+                <!--Select Design-->
+                <select name="NeedDesignFor" id="NeedDesignFor" class="form-control">
+                    <option value="">Select Design</option>
+                    <option>Badroom Design</option>
+                    <option>Hall Design</option>
+                    <option>Kids Design</option>
+                    <option>All Designs</option>
+                </select>
+                <!--Site or building Address-->
+                <textarea class="form-control" id="address" name="SiteAddress" style="resize:none;" placeholder="Site or building" rows="3">@Model.SiteAddress</textarea>
+                <input type="submit" name="BtnRegister" id="BtnRegister" class="btn btn-success" value="Save Profile" />
+            </div>
+            </div>
+        </form>
+        </div>
+   
+    <div class="col-sm-1">
+    </div>
+</div>

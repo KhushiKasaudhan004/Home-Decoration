@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <script src="~/content/js/jquery-3.6.0.min.js"></script>
+    <script src="~/content/js/bootstrap.min.js"></script>
+    <link href="~/content/Style/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+    <style>
+        #upic {
+            min-height: 40px;
+            width: 40px;
+           
+        }
+        .nav-item {
+            margin-left: 100px;
+        }
+        #header {
+            background-color: #000000;
+        }
+    </style>
+   <script>
+       $(document).ready(function () {
+      
+       var x = $("#presponse").text().trim();
+           if (x.length > 0) {
+               $("#presponse").fadeIn(150).delay(3500).fadeOut(1500);
+           }
+           });
+   </script>
+</head>
+<body>
+    <div class="container-fluid">
+        <!--Header start-->
+        <div id="header" class="row" >
+            <!--Logo-->
+            <div class="col-sm-2">
+                <img src="~/content/Images/LLK-removebg-preview.png"  style="max-height:80px;width:55%;padding-top:2%;padding-bottom:2%;"/>
+            </div>
+            <!--Title/project name-->
+            <div class="col-sm-8">
+            <p style="font-size:50px;text-align:center;font-family:Algerian;color:white;">Home Decoration</p>
+            </div>
+            <!--profile pic and Username
+            <div class="col-sm-2" style="color:white;">
+                <img src="~/Content/DecoratorPics/@ViewBag.Pic" id="upic" style="border-radius:50%;" />
+                <div id="upic" >@ViewBag.Name</div>
+            </div>-->
+        </div>
+        <!--header end-->
+    <!--menu-->
+        <!--navbar start-->
+        <div class="row">
+            <div class="col-sm-12" style="margin:0px; padding:0px;background-color:#050634;">
+    <nav class="navbar navbar-expand-lg  text-white">
+        <a class="navbar-brand" href="#"></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item active">
+                    <a class="nav-link" href="/Client/welcome" style="color: white;"><i class="bi bi-house-door"></i>Home <span class="sr-only">(current)</span></a>
+                    
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Client/FindDesigner"  style="color: white;"><i class="bi bi-search"></i>Find Designer</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Client/TopDesigns"  style="color: white;"><i class="bi bi-window-stack"></i>Top Designer</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Client/MyDesigners"  style="color: white;"> <i class="bi bi-calendar3-event"></i>My Designers</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Client/Feedback" style="color: white;"> <i class="bi bi-back"></i>FeedBack</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Client/UploadFile"  style="color: white;"><i class="bi bi-file-arrow-up-fill"></i>UploadFile</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  style="color: white;">
+                        <i class="bi bi-gear"></i> Setting
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <a class="dropdown-item" href="/Client/MyProfile">My Profile</a>
+                        <a class="dropdown-item" href="/Client/ChangePassword">Change Password</a>
+                        <a class="dropdown-item" href="/Client/Logout">Logout</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+                </div>
+            </div>
+    <!--navbaar end-->
+    <div>
+        @RenderBody()
+    </div>
+    <!--footer start-->
+    <div class=" row  text-center text-white" style=" background-color: #050634;">
+        <div class="col-sm-6" style="padding:5px;">
+            Copyright@@KSS
+        </div>
+        <div class="col-sm-6" style="padding:5px;">
+            Devloped By-Khushi Kasaudhan
+        </div>
+    </div>
+        </div>
+</body>       
+</html>

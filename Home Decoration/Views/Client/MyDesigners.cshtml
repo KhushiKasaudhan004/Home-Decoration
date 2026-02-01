@@ -1,0 +1,52 @@
+﻿
+@{
+    ViewBag.Title = "MyDesigners";
+    Layout = "~/Views/Client/Shared/ClientLayout.cshtml";
+}
+@using Home_Decoration.Models
+@model IEnumerable<Design_Master>
+<div class="row">
+    <div class="col-sm-12">
+        <p style="text-align:center;font-size:50px;font-family:Algerian;color:blue;">My Designers</p>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12" style="padding-top:30px;">
+        <table class="table table-hover table-bordered">
+            <thead>
+                <tr class="table-primary" align="center">
+                    <th scrope="col">Sno.</th>
+                    <th scrope="col">Name</th>
+                    <th scrope="col">EmailID</th>
+                    <th scrope="col">Mobile No</th>
+                    <th scrope="col">ExpertiesArea</th>
+                    <th scrope="col">YearOfExperience</th>
+                    <th scrope="col">Description</th>
+                    <th scrope="col">ProfilePic</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int n = 1;
+                    foreach (Design_Master dm in Model)
+                    {
+                                <tr>
+
+                                    <td>@n</td>
+                                    <td>@dm.Decorater_Master.Name</td>
+                                    <td>@dm.Decorater_Master.EmailId</td>
+                                    <td>@dm.Decorater_Master.MobileNo</td>
+                                    <td>@dm.Decorater_Master.ExpertiesArea</td>
+                                    <td>@dm.Decorater_Master.YearOfExperience</td>
+                                    <td>@dm.Decorater_Master.Description</td>
+                                    <td>
+                                        <img src="/content/DecoratorPics/@dm.Decorater_Master.ProfilePic" style="min-height:50px;width:50px;" />
+                                    </td>
+                                </tr>
+                        n++;
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
